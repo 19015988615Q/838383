@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小斯辅助</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "微软雅黑", sans-serif;
+        }
+        body {
+            background: #050510;
+            color: #fff;
+            overflow: hidden;
+        }
+        .page {
+            width: 100vw;
+            height: 100vh;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .page.active {
+            display: flex;
+        }
+
+        /* 卡密输入界面 */
+        .login-box {
+            background: #101530;
+            border: 1px solid #5088ff;
+            box-shadow: 0 0 25px #3066ff77;
+            border-radius: 18px;
+            padding: 40px 25px;
+            width: 90%;
+            max-width: 360px;
+        }
+        .login-box h1 {
+            text-align: center;
+            color: #66a8ff;
+            margin-bottom: 30px;
+            font-size: 26px;
+        }
+        .login-box input {
+            width: 100%;
+            padding: 15px;
+            background: #0a0f22;
+            border: 1px solid #4477ee;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 16px;
+            outline: none;
+            margin-bottom: 20px;
+        }
+        .login-box button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(90deg,#2962ff,#42a5f5);
+            border: none;
+            border-radius: 10px;
+            font-size: 17px;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        /* 悬浮提示 */
+        .float-notice {
+            position: fixed;
+            top: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #122042;
+            border: 1px solid #5599ff;
+            padding: 12px 30px;
+            border-radius: 50px;
+            z-index: 999;
+            display: none;
+            box-shadow: 0 0 15px #4488ff;
+            animation: topIn 0.4s;
+        }
+        @keyframes topIn {
+            from {opacity:0; top:5px;}
+            to {opacity:1; top:25px;}
+        }
+
+        /* 入侵加载页 */
+        .load-text {
+            font-size: 22px;
+            color: #72b8ff;
+            margin-bottom: 30px;
+        }
+        .progress-container {
+            width: 85%;
+            max-width: 420px;
+            height: 22px;
+            background: #0f142b;
+            border-radius: 12px;
+            border: 1px solid #3377ff;
+            overflow: hidden;
+        }
+        .progress-inner {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg,#2196f3,#00e5ff);
+            transition: width 0.08s linear;
+        }
+
+        /* 入侵成功页 */
+        .success-big {
+            font-size: 50px;
+            font-weight: bold;
+            color: #00e676;
+            text-shadow: 0 0 20px #00e676;
+            margin-bottom: 25px;
+        }
+        /* 苹果人脸扫描动画 */
+        .face-circle {
+            width: 190px;
+            height: 190px;
+            border-radius: 50%;
+            border: 3px solid #00e676;
+            position: relative;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+        .scan-line {
+            position: absolute;
+            width: 100%;
+            height: 4px;
+            background: #00e676;
+            box-shadow: 0 0 12px #00e676;
+            animation: scanMove 2s infinite ease-in-out;
+        }
+        @keyframes scanMove {
+            0% {top:0;}
+            50% {top: calc(100% - 4px);}
+            100% {top:0;}
+        }
+        .sub-text {
+            font-size: 17px;
+            color: #b0c8ff;
+            margin-bottom: 40px;
+        }
+
+        /* 功能列表 */
+        .func-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            width: 90%;
+            max-width: 420px;
+        }
+        .func-item {
+            background: #111838;
+            border: 1px solid #3966dd;
+            border-radius: 12px;
+            text-align: center;
+            padding: 14px;
+            font-size: 15px;
+            color: #cce0ff;
+        }
+    </style>
+</head>
+<body>
+    <!-- 悬浮提示 -->
+    <div class="float-notice" id="notice">检测到是开发者用户已为你自动屏蔽</div>
+
+    <!-- 第一页：卡密登录 -->
+    <div class="page active" id="page1">
+        <div class="login-box">
+            <h1>小斯辅助</h1>
+            <input type="text" id="codeInput" placeholder="请输入卡网">
+            <button onclick="checkCode()">立即验证</button>
+        </div>
+    </div>
+
+    <!-- 第二页：入侵进度 -->
+    <div class="page" id="page2">
+        <div class="load-text">正在尝试入侵ACE服务器</div>
+        <div class="progress-container">
+            <div class="progress-inner" id="bar"></div>
+        </div>
+    </div>
+
+    <!-- 第三页：入侵成功 -->
+    <div class="page" id="page3">
+        <div class="success-big">入侵成功</div>
+        <div class="face-circle">
+            <div class="scan-line"></div>
+        </div>
+        <div class="sub-text">服务器连接正常</div>
+        <div class="func-grid">
+            <div class="func-item">选择进程</div>
+            <div class="func-item">改G币</div>
+            <div class="func-item">一键看片</div>
+            <div class="func-item">无敌</div>
+            <div class="func-item">数据号</div>
+            <div class="func-item">改创游世界金豆</div>
+            <div class="func-item">创游世界全角色</div>
+        </div>
+    </div>
+
+    <script>
+        // 切换页面
+        function switchPage(id){
+            document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+
+        // 校验卡密
+        function checkCode(){
+            let val = document.getElementById('codeInput').value.trim();
+            if(val === "小斯辅助"){
+                let tip = document.getElementById('notice');
+                tip.style.display = "block";
+                setTimeout(()=>{
+                    tip.style.display = "none";
+                    switchPage("page2");
+                    runProgress();
+                },1500);
+            }else{
+                alert("卡网错误，请重新输入！");
+            }
+        }
+
+        // 进度条动画
+        function runProgress(){
+            let bar = document.getElementById('bar');
+            let p = 0;
+            let t = setInterval(()=>{
+                p++;
+                bar.style.width = p+"%";
+                if(p>=100){
+                    clearInterval(t);
+                    setTimeout(()=>switchPage("page3"),400);
+                }
+            },25);
+        }
+    </script>
+</body>
+</html>
